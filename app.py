@@ -1,4 +1,3 @@
-import os
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -10,13 +9,13 @@ app = Flask(__name__)
 FEATURES = ["metronome", "pitchpipe", "tuner", "looper"]
 SUPPORTED = ["en", "pt-BR"]
 DEFAULT_LANG = "en"
-SUBDIVISIONS = [{"value": "1", "pattern": "1", "alt": "Whole note"},
-                {"value": "2", "pattern": "11", "alt": "Half note"},
-                {"value": "3", "pattern": "111", "alt": "Quarter note"},
-                {"value": "4", "pattern": "1111", "alt": "Eighth note"},
-                {"value": "5", "pattern": "1001", "alt": "Sixteenth note"},
-                {"value": "6", "pattern": "1100", "alt": "Thirty-second note"},
-                {"value": "7", "pattern": "101011", "alt": "Sixty-fourth note"}]
+SUBDIVISIONS = [{"value": "1", "pattern": "1", "alt": "metronome.subdivision_1"},
+                {"value": "2", "pattern": "11", "alt": "metronome.subdivision_2"},
+                {"value": "3", "pattern": "01", "alt": "metronome.subdivision_3"},
+                {"value": "4", "pattern": "111", "alt": "metronome.subdivision_4"},
+                {"value": "5", "pattern": "101", "alt": "metronome.subdivision_5"},
+                {"value": "6", "pattern": "1111", "alt": "metronome.subdivision_6"},
+                {"value": "7", "pattern": "1001", "alt": "metronome.subdivision_7"}]
 
 # Load every translation file at startup
 TRANSLATIONS = {}

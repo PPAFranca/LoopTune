@@ -40,5 +40,14 @@
     "instrument.viola": "Viola",
     "instrument.cello": "Violoncelo",
     "instrument.ukulele": "Ukulele",
-    "instrument.chromatic": "Cromático"    
+    "instrument.chromatic": "Cromático"    ,
+
+    "metronome.subdivision_1": "Um clique por batida (semínima)",
+    "metronome.subdivision_2": "Dois cliques por batida (colcheias)",
+    "metronome.subdivision_3": "Um clique no contratempo",
+    "metronome.subdivision_4": "Três cliques por batida (tercina de colcheias)",
+    "metronome.subdivision_5": "Cliques na primeira e na terceira posições da tercina de colcheias",
+    "metronome.subdivision_6": "Quatro cliques por batida (semicolcheias)",
+    "metronome.subdivision_7": "Colcheia pontuada seguida de uma semicolcheia"
 }
+

@@ -41,5 +41,13 @@
     "instrument.viola": "Viola",
     "instrument.cello": "Cello",
     "instrument.ukulele": "Ukulele",
-    "instrument.chromatic": "Chromatic"    
+    "instrument.chromatic": "Chromatic",
+
+    "metronome.subdivision_1": "One click per beat (quarter note)",
+    "metronome.subdivision_2": "Two clicks per beat (eighth notes)",
+    "metronome.subdivision_3": "One click on the offbeat",
+    "metronome.subdivision_4": "Three clicks per beat (eighth-note triplet)",
+    "metronome.subdivision_5": "Clicks on the first and third positions of an eighth-note triplet",
+    "metronome.subdivision_6": "Four clicks per beat (sixteenth notes)",
+    "metronome.subdivision_7": "Dotted eighth followed by a sixteenth note"
 }

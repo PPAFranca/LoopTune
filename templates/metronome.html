@@ -8,57 +8,64 @@
 <div class="text-center">
     <h1>{{ t("nav.metronome") }}</h1>
 
-    <div class="val" style="margin-bottom: 20px;">100 (placeholder)</div>
+    <div class="tempo-readout display-1 fw-bold mb-3" aria-hidden="true" id="tempo-readout">100</div>
 
-    <div class="mb-3" style="margin-bottom: 20px;">
+    <div class="mb-4">
         
-        <span id="tempo-label" class="form-label d-block d-inline-flex">{{ t("common.tempo") }}</span>
-        <div class="input-group d-inline-flex w-auto" style="margin-bottom: 20px;">
+        <label for="tempo" class="form-label d-block d-inline-flex">{{ t("common.tempo") }}</label>
+        <div class="input-group d-inline-flex w-auto" mb-3>
             <input type="number" class="form-control input-narrow" id="tempo" min="30" max="300" value="100">
             <span class="input-group-text">BPM</span>
         </div>
-        <div class="w-50 mx-auto" id="tempo-range-container">
+        <div class="tempo-slider mx-auto">
             <label for="tempo-range" class="visually-hidden">{{ t("common.tempo") }}</label>
             <input type="range" class="form-range" id="tempo-range" min="30" max="300" value="100">
         </div>
     </div>
 
-    <div class="mb-3 mx-auto text-center">
-        <span id="subdivision-label" class="form-label d-block">{{ t("common.subdivision") }}</span>
-            <div class="d-grid gap-2 justify-content-center" style="grid-template-columns: repeat(3, 3rem); justify-items: center;">
-            {% for subdivision in SUBDIVISIONS %}
 
-                <div class="form-check" {% if subdivision['value'] == '1' %}style="grid-column: 1 / -1;"{% endif %}>
-                    <input
-                        class="hidden js-subdivisions-change"
-                        type="radio"
-                        name="subdivision"
-                        id="subdivision-{{ subdivision['value'] }}"
-                        value="{{ subdivision['value'] }}"
-                        data-pattern="{{ subdivision['pattern'] }}"
-                        autocomplete="off"
-                        {% if subdivision['value'] == "1" %}checked{% endif %}
+<div class="mb-3 mx-auto text-center">
+    <span id="subdivision-label" class="form-label d-block">
+        {{ t("common.subdivision") }}
+    </span>
+
+    <div class="subdivision-grid" role="group" aria-labelledby="subdivision-label">
+
+        {% for subdivision in SUBDIVISIONS %}
+
+            <div class="subdivision-option position-relative">
+                <input
+                    class="btn-check"
+                    type="radio"
+                    name="subdivision"
+                    id="subdivision-{{ subdivision['value'] }}"
+                    value="{{ subdivision['value'] }}"
+                    data-pattern="{{ subdivision['pattern'] }}"
+                    autocomplete="off"
+                    {% if subdivision['value'] == "1" %}checked{% endif %}
+                >
+
+                <label 
+                    class="btn btn-outline-primary subdivision-label"
+                    for="subdivision-{{ subdivision['value'] }}">
+                    <img
+                        src="{{ url_for('static', filename='images/subdivisions/' ~ subdivision['value'] ~ '.png') }}"
+                        alt="{{ t(subdivision['alt']) }}"  
                     >
-                    <label
-                        class="btn btn-secondary subdivision-label"
-                        for="subdivision-{{ subdivision['value'] }}"
-                    >
-                        <img
-                            src="{{ url_for('static', filename='images/subdivisions/' ~ subdivision['value'] ~ '.png') }}"
-                            alt="{{ subdivision['alt'] }}"
-                        >
-                    </label>
-                </div>
-            {% endfor %}
-        </div>
+                </label>
+            </div>
+
+        {% endfor %}
     </div>
+</div>
+
 
     <div class="mb-3">
-        <span id="beat-label" class="form-label d-block d-inline-flex">{{ t("common.beat") }}</span>
+        <label for="beat" class="form-label d-block">{{ t("common.beat") }}</label>
         <div class="input-group d-inline-flex w-auto">
             <select class="form-select" id="beat">
-                {% for beat in range(10) %}
-                    <option value="{{ beat }}">{{ beat }}</option>
+                {% for n in range(10) %}
+                    <option value="{{ n }}">{{ n }}</option>
                 {% endfor %}
             </select>
         </div>
