@@ -1,3 +1,5 @@
+# Written with help from Claude (Anthropic), per CS50's rules on citing AI.
+
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -24,7 +26,6 @@ for lang in SUPPORTED:
     with open(path, encoding="utf-8") as f:
         TRANSLATIONS[lang] = json.load(f)
 
-# Drafted by Claude
 def current_language():
     """Return the user's preferred supported language."""
     saved = request.cookies.get("lang")
@@ -38,7 +39,7 @@ def current_language():
     return DEFAULT_LANG
 
 
-# Written with help from Claude (Anthropic).
+
 @app.route("/language/<lang>")
 def set_language(lang):
     """Save the selected language and redirect to the previous page."""
@@ -53,7 +54,7 @@ def set_language(lang):
     return response
 
 
-# Written with help from Claude (Anthropic).
+
 @app.context_processor
 def inject_translations():
     """Make the active language and translation strings available to templates."""
