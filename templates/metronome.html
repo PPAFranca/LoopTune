@@ -12,7 +12,7 @@
 
     <div class="mb-4">
         
-        <label for="tempo-input" class="form-label d-block d-inline-flex">{{ t("common.tempo") }}</label>
+        <label for="tempo-input" class="form-label d-inline-flex">{{ t("common.tempo") }}</label>
         <div class="input-group d-inline-flex w-auto mb-3">
             <input type="number" class="form-control input-narrow" id="tempo-input" min="30" max="300" value="100">
             <span class="input-group-text">BPM</span>
@@ -61,9 +61,9 @@
 
 
     <div class="mb-3">
-        <label for="beat" class="form-label d-block">{{ t("common.beat") }}</label>
+        <label for="beat" class="form-label d-inline-flex">{{ t("common.beat") }}</label>
         <div class="input-group d-inline-flex w-auto">
-            <select class="form-select" id="beat">
+            <select class="form-select" id="beat" autocomplete="off">
                 {% for n in range(10) %}
                     <option value="{{ n }}">{{ n }}</option>
                 {% endfor %}

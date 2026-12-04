@@ -19,7 +19,6 @@
     max-width: 900px;
 }
 
-/* Written with help from Claude (Anthropic). */
 .input-narrow,
 .input-group > .input-narrow {
     width: 5rem;
@@ -31,17 +30,14 @@
     opacity: 1;
 }
 
-/* Written with help from Claude (Anthropic). */
 .tempo-readout {
     font-variant-numeric: tabular-nums;
 }
 
-/* Written with help from Claude (Anthropic). */
 .tempo-slider {
     max-width: 24rem;
 }
 
-/* Written with help from Claude (Anthropic). */
 .subdivision-grid {
     display: grid;
     grid-template-columns: repeat(3, 3rem);
@@ -50,7 +46,6 @@
     justify-items: center;
 }
 
-/* Written with help from Claude (Anthropic). */
 .subdivision-option:first-child {
     grid-column: 1 / -1;
 }
@@ -73,18 +68,16 @@
     filter: invert(1);
 }
 
-/* Written with help from Claude (Anthropic). */
+
 @media (width >= 576px) {
     .navbar-top {
         display: contents;
-
     }
 }
 
-/* Written with help from Claude (Anthropic). */
 @media (width <= 575.98px) {
     .cards { grid-template-columns: 1fr; }
-    
+
     .navbar-top {
         display: flex;
         flex-wrap: nowrap;

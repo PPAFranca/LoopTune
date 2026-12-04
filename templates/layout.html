@@ -61,8 +61,9 @@
                             ("looper", "nav.looper")
                         ] %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for(endpoint) }}"
-                            {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>
+                            <a class="nav-link {% if request.endpoint == endpoint %}active{% endif %}"
+                                href="{{ url_for(endpoint) }}"
+                                {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>
                                 {{ t(key) }}
                             </a>
                         </li>

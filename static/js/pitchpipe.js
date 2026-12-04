@@ -140,7 +140,6 @@ noteSelect.addEventListener("change", () => {
         if (!Number.isFinite(newMidi)) return;
         setMidi(newMidi);
     }
-    updateDisplay();
 });
 
 octaveSelect.addEventListener("change", () => {
@@ -167,11 +166,14 @@ for (const radio of document.querySelectorAll('input[name="note-style"]')) {
 }
 
 a4Input.addEventListener("change", () => {
-    if (Number.isFinite(Number(a4Input.value))) {
-        a4 = clamp(Number(a4Input.value), 415, 466);
+    if (a4Input.value === "") {
         a4Input.value = a4;
-        updateDisplay();
+        return;
     }
+
+    a4 = clamp(a4Input.valueAsNumber, 415, 466);
+    a4Input.value = a4;
+    updateDisplay();
 });
 
 // Written with help from Claude (Anthropic), per CS50's rules on citing AI. (The gain logic was me.)

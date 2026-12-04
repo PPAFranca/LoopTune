@@ -1,60 +1,82 @@
 # LoopTune: TODO
 
-Last updated: 2026-11-23, from the files as they were that day. The pitch pipe tone (Start/Stop with fade) works in Zen and Helium.
+Last updated: 2026-12-04, from the files as they were that day. The pitch pipe tone (Start/Stop with fade) works in Zen and Helium.
 
 ## Open decisions
 
 - [ ] Looper mixdown: in the browser (OfflineAudioContext, no new dependency) or on the server (numpy).
 - [ ] Language dropdown labels: codes ("en", "pt-BR") or full names ("English", "Português").
 - [ ] Language dropdown on phones: visible next to the hamburger (current) or inside the menu.
-- [ ] Where the shared look-ahead scheduler lives: in shared.js or a separate module.
+- [x] Where the shared look-ahead scheduler lives: separate module, scheduler.js.
 - [x] Portuguese wording of "take" (currently "gravação").
 - [x] "Diapasão" for the pitch pipe: it literally means tuning fork. Check with another Brazilian musician.
-- [ ] Pitch pipe waveform: sine (current) vs triangle/custom. Triangle is easier to hear on laptop and phone speakers (missing fundamental).
+- [x] Pitch pipe waveform: triangle (decided in 3d).
 - [ ] First-visit note style: from the page language (pt-BR -> Do Re Mi, en -> letters) or always letters.
 - [ ] Changing instrument while the tone is playing: keep playing on the new instrument's first string (current behavior, cheapest) or stop.
 - [x] Accidental selected (say C♯4): the note select shows "C" while the now-playing line says "C♯4". Keep on purpose or change.
-- [x] JS naming: variables are snake_case but functions mix camelCase (updateDisplay, midiToFreq) and snake_case (start_tone, set_button_label). Pick one before the codebase grows.
+- [x] JS naming: variables are snake_case but functions mix camelCase and snake_case. Pick one before the codebase grows.
 
 ## Known bugs
 
-- [x] (FEATURE) A4 input, empty field: Number('') is 0, which passes Number.isFinite and clamps to 415 silently. It should restore the last valid A4 instead.
-- [x] letterToMidi returns null for an unknown letter, and Number(null) is 0, so it would clamp to the lowest note. It can't happen with the current select; guard it before the tuner reuses it.
+- [x] A4 input, empty field: restores the last valid A4 instead of clamping to 415.
+- [x] letterToMidi returns NaN for an unknown letter; callers guard with Number.isFinite.
+- [x] Firefox form-state restoration: #a4 (and other fields) could show a different value than the JS state after a soft reload.
+- [x] Navbar: current page now gets a visible highlight.
+- [x] metronome.html: tempo label no longer has conflicting display classes; beat label uses d-inline-flex.
+- [x] package.json: "type": "module" added (eslint.config.js uses export default).
+- [x] style.css: stylelint warnings fixed.
+- [ ] layout.html: aria-label="Main" and aria-label="Toggle navigation" are hard-coded English. Add keys to both JSON files.
+- [ ] requirements.txt: remove dotenv and python-dotenv (the app has no .env on purpose).
+- [ ] Check that static/images/subdivisions/1.png to 7.png all exist (broken images otherwise show only the alt text).
 
 ## Cleanups
 
 pitchpipe.js
-- [x] note_select and octave_select handlers call updateDisplay() right after setMidi(), which already calls it.
-- [x] Redundant Number(...) wraps (Number(letterToMidi(...)), Number(new_octave) - Number(current_octave)).
-- [x] fullName(midi) has a parameter named midi that shadows the module-level midi. Harmless, but easy to misread.
-- [x] The audio variables (context, oscillator, gain, start_attempt) are declared mid-file; consider moving them up with the other state variables.
+- [x] note_select and octave_select handlers no longer call updateDisplay() after setMidi().
+- [x] Redundant Number(...) wraps.
+- [x] fullName(midi) parameter shadowing.
+- [x] Audio variables moved up with the other state variables.
 
 app.py
-- [ ] session and os are imported but unused.
+- [x] session and os imports removed.
 - [x] Trailing space after `from pathlib import Path`.
 
 Templates and translations
 - [ ] layout.html: the navbar link list is hand-written; it could loop over FEATURES like index.html does.
 - [ ] index.html: tagline is an <h2>; <p class="lead"> would be more semantic (optional).
 - [ ] pt-BR tagline capitalizes the tool names mid-sentence ("Diapasão", "Afinador"...); Portuguese normally doesn't.
-- [ ] metronome.html, tuner.html, looper.html are placeholders: hard-coded "Hello ..." text and no title block. metronome.js, tuner.js and looper.js are empty.
+- [ ] tuner.html and looper.html are placeholders: hard-coded "Hello ..." text and no title block. tuner.js and looper.js are empty.
 
 Citations (CS50 requires citing AI use in comments)
-- [x] shared.js has no citation comment at all.
-- [ ] Check layout.html (link loop, .navbar-top wrapper), the stretched-link approach in index.html, inject_constants in app.py, and the parts of pitchpipe.js that are not already cited.
+- [x] shared.js, scheduler.js, metronome.js, app.py, layout.html, index.html, pitchpipe.html, metronome.html and style.css have citation comments.
+- [x] pitchpipe.js: confirm the functions without a citation comment (populate*, updateDisplay, updateTone, applyInstrument) are fully your own work, or cite them.
 
 ## To verify in a browser
 
 - [x] pt-BR: every label on the pitch pipe page translated, no raw keys.
 - [x] Navbar below 576px with the menu open (brand, dropdown and hamburger on one row).
-- [x] stop_tone: oscillator and gain are set to null in two separate statements (not `oscillator, gain = null`), then click Start/Stop quickly about ten times.
+- [x] stop_tone: click Start/Stop quickly about ten times.
 - [x] Each instrument: first string selected, all open strings listed (ukulele order is G C E A).
 - [x] Chromatic: ♭ disabled at A0, ♯ disabled at C8.
 - [x] Reference values: A4 = 440.0 Hz, C4 = 261.6, guitar E2 = 82.4, bass E1 = 41.2.
+- [x] Firefox soft reload on the pitch pipe: A4 box and sound agree.
 
 ## Pitch pipe, still to do
 
-- [x] 3c: updateTone() called from updateDisplay(), so the pitch follows the UI while playing (setTargetAtTime).
-- [x] 3d: tone quality (waveform decision above).
+- [x] 3c: updateTone() called from updateDisplay().
+- [x] 3d: tone quality.
 - [ ] 5: preferences in localStorage (helpers in shared.js, try/catch, validate on load).
 - [ ] Final pass: keyboard, narrow window, pt-BR, citations.
+
+## Metronome, still to do
+
+- [ ] Subdivision radios: listen for change and set `pattern` from data-pattern.
+- [ ] Beat select (#beat): set `accentEvery`.
+- [ ] Tap tempo (#tap-btn).
+- [ ] Preferences in localStorage (BPM, subdivision, beat).
+- [ ] Verify in a browser: start/stop, tempo change while playing, subdivisions, accent group.
+
+## Tuner and looper
+
+- [ ] Tuner: not started.
+- [ ] Looper: not started (see build order in the project notes).
