@@ -22,7 +22,7 @@ let playing = false;
 let startAttempt = 0;
 let context;
 let bus = null;
-
+let debugKinds = ""; // DEBUG-M4
 function setBpm(newBpm) {
     // NaN (an empty or unreadable box) and Infinity keep the last valid tempo.
     const target = Number.isFinite(newBpm) ? newBpm : bpm;
@@ -49,6 +49,8 @@ export function getSettings() {
 
 function onSlot({ time, kind, maxDuration }) {
     if (!bus) return;
+    debugKinds = (debugKinds + kind[0].toUpperCase()).slice(-16); // DEBUG-M4
+    console.log("DEBUG-M4", debugKinds, "n", accentEvery); // DEBUG-M4
     playClick(context, bus, time, kind, maxDuration);
 }
 
@@ -80,6 +82,7 @@ async function startMetronome() {
         bus = context.createGain();
         bus.gain.value = 1;
         bus.connect(context.destination);
+        debugKinds = ""; // DEBUG-M4
         scheduler.start(context.currentTime + START_DELAY_SECONDS);
     } catch (error) {
         console.error(error);
@@ -127,7 +130,7 @@ function setAccentEvery(newValue) {
 }
 
 beatSelect.addEventListener("change", () => {
-    setAccentEvery(beatSelect.valueAsNumber)
+    setAccentEvery(Number(beatSelect.value));
 });
 
 setAccentEvery(accentEvery);
