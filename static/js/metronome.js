@@ -14,6 +14,7 @@ const tempoRange = document.getElementById("tempo-range");
 const tempoReadout = document.getElementById("tempo-readout");
 const playBtn = document.getElementById("play-btn");
 const beatSelect = document.getElementById("beat");
+const subdivisionRadios = Array.from(document.querySelectorAll('input[name="subdivision"]'));
 
 let bpm = 100;
 let pattern = "1";
@@ -134,3 +135,18 @@ beatSelect.addEventListener("change", () => {
 });
 
 setAccentEvery(accentEvery);
+
+function setPattern(newPattern) {
+    if (subdivisionRadios.some((radio) => radio.dataset.pattern === newPattern)) {
+        pattern = newPattern;
+    }
+    for (const radio of subdivisionRadios) {
+        radio.checked = radio.dataset.pattern === pattern;
+    }
+}
+
+for (const radio of subdivisionRadios) {
+    radio.addEventListener("change", () => {
+        setPattern(radio.dataset.pattern);
+    });
+}
