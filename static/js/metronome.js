@@ -13,6 +13,7 @@ const tempoInput = document.getElementById("tempo-input");
 const tempoRange = document.getElementById("tempo-range");
 const tempoReadout = document.getElementById("tempo-readout");
 const playBtn = document.getElementById("play-btn");
+const beatSelect = document.getElementById("beat");
 
 let bpm = 100;
 let pattern = "1";
@@ -115,3 +116,18 @@ playBtn.addEventListener("click", () => {
         startMetronome();
     }
 });
+
+function setAccentEvery(newValue) {
+    const allowed = Array.from(beatSelect.options, (option) => Number(option.value));
+    if (allowed.includes(newValue)) {
+        accentEvery = newValue;
+    }
+    beatSelect.value = accentEvery;
+
+}
+
+beatSelect.addEventListener("change", () => {
+    setAccentEvery(beatSelect.valueAsNumber)
+});
+
+setAccentEvery(accentEvery);
