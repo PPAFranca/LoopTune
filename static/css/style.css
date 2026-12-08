@@ -38,6 +38,22 @@
     max-width: 24rem;
 }
 
+/* Keeps its height when there are no dots (no accent), so the page does not jump. */
+.beats {
+    min-height: 1.5rem;
+}
+
+.beat-dot {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--bs-secondary-bg);
+}
+
+.beat-dot.active {
+    background-color: var(--bs-primary);
+}
+
 .subdivision-grid {
     display: grid;
     grid-template-columns: repeat(3, 3rem);

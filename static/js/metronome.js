@@ -8,6 +8,9 @@ const MAX_BPM = 300;
 const START_DELAY_SECONDS = 0.05;
 const STOP_FADE_SECONDS = 0.005;
 const BUS_CLEANUP_MS = 300; // How long Stop waits before it disconnects the old bus (milliseconds).
+const PULSE_MS = 120; // Longest a dot pulse lasts (milliseconds). Shortened at fast tempos, see showBeat().
+const PULSE_SLOT_FRACTION = 0.8; // A pulse lasts at most this fraction of a slot, so two pulses never blur together.
+const STALE_SECONDS = 0.1; // A beat event older than this when drawn (frame hiccup, hidden tab) skips its pulse.
 
 const tempoInput = document.getElementById("tempo-input");
 const tempoRange = document.getElementById("tempo-range");
@@ -15,6 +18,7 @@ const tempoReadout = document.getElementById("tempo-readout");
 const playBtn = document.getElementById("play-btn");
 const beatSelect = document.getElementById("beat");
 const subdivisionRadios = Array.from(document.querySelectorAll('input[name="subdivision"]'));
+const beatsContainer = document.getElementById("beats");
 
 let bpm = 100;
 let pattern = "1";
@@ -23,7 +27,9 @@ let playing = false;
 let startAttempt = 0;
 let context;
 let bus = null;
-let debugKinds = ""; // DEBUG-M4
+let beatQueue = [];
+let frameId = null;
+
 function setBpm(newBpm) {
     // NaN (an empty or unreadable box) and Infinity keep the last valid tempo.
     const target = Number.isFinite(newBpm) ? newBpm : bpm;
@@ -48,11 +54,65 @@ export function getSettings() {
     return { bpm, pattern, accentEvery };
 }
 
-function onSlot({ time, kind, maxDuration }) {
+function onSlot({ time, kind, audible, maxDuration, beatInGroup }) {
     if (!bus) return;
-    debugKinds = (debugKinds + kind[0].toUpperCase()).slice(-16); // DEBUG-M4
-    console.log("DEBUG-M4", debugKinds, "n", accentEvery); // DEBUG-M4
-    playClick(context, bus, time, kind, maxDuration);
+    // Every slot (rests included) goes to the queue; the drawing loop shows it when its time arrives.
+    beatQueue.push({ time, beatInGroup, maxDuration });
+    // Before: playClick(context, bus, time, kind, maxDuration);
+    if (audible) {
+        playClick(context, bus, time, kind, maxDuration);
+    }
+}
+
+// One dot per beat of the accent group. accentEvery = 0 (no accent) means no dots.
+function renderBeats() {
+    beatsContainer.replaceChildren();
+    for (let i = 0; i < accentEvery; i++) {
+        const dot = document.createElement("div");
+        dot.className = "beat-dot";
+        beatsContainer.appendChild(dot);
+    }
+}
+
+function showBeat(event, stale) {
+    const dots = beatsContainer.children;
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle("active", i === event.beatInGroup);
+    }
+    const dot = dots[event.beatInGroup];
+    // The index can be out of range for a moment after the accent group changes mid-play.
+    if (!dot || stale || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const duration = Math.min(PULSE_MS, event.maxDuration * 1000 * PULSE_SLOT_FRACTION);
+    dot.animate([{ transform: "scale(1.35)" }, { transform: "scale(1)" }], { duration });
+}
+
+function drawLoop() {
+    frameId = requestAnimationFrame(drawLoop);
+    const currentTime = context.currentTime;
+    // Take every slot whose time has come, but only draw the latest one.
+    let latest = null;
+    while (beatQueue.length > 0 && beatQueue[0].time <= currentTime) {
+        latest = beatQueue.shift();
+    }
+    if (latest) {
+        showBeat(latest, currentTime - latest.time > STALE_SECONDS);
+    }
+}
+
+function startDrawing() {
+    stopDrawing();
+    frameId = requestAnimationFrame(drawLoop);
+}
+
+function stopDrawing() {
+    if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+    }
+    beatQueue = [];
+    for (const dot of beatsContainer.children) {
+        dot.classList.remove("active");
+    }
 }
 
 const scheduler = createScheduler({
@@ -83,7 +143,7 @@ async function startMetronome() {
         bus = context.createGain();
         bus.gain.value = 1;
         bus.connect(context.destination);
-        debugKinds = ""; // DEBUG-M4
+        startDrawing();
         scheduler.start(context.currentTime + START_DELAY_SECONDS);
     } catch (error) {
         console.error(error);
@@ -98,6 +158,7 @@ function stopMetronome() {
     startAttempt++;
     playing = false;
     scheduler.stop();
+    stopDrawing();
 
     if (bus) {
         const oldBus = bus;
@@ -127,7 +188,7 @@ function setAccentEvery(newValue) {
         accentEvery = newValue;
     }
     beatSelect.value = accentEvery;
-
+    renderBeats();
 }
 
 beatSelect.addEventListener("change", () => {

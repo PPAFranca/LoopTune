@@ -50,6 +50,7 @@ export function createScheduler({ now, getSettings, onSlot }) {
             slotDuration: beatDuration / slotCount,
             accentEvery: settings.accentEvery,
             accented: settings.accentEvery > 0 && beatInGroup === 0,
+            beatInGroup: beatInGroup,
         };
     }
 
@@ -73,13 +74,25 @@ export function createScheduler({ now, getSettings, onSlot }) {
                 beginBeat();
             }
             const time = beatStart + slotIndex * snapshot.slotDuration;
-            if (snapshot.pattern[slotIndex] === "1" && time >= currentTime - LATE_TOLERANCE_SECONDS) {
-                let kind = "sub";
-                if (slotIndex === 0) {
-                    kind = snapshot.accented ? "accent" : "beat";
-                }
-                onSlot({ time, kind, maxDuration: snapshot.slotDuration, beat: beatNumber, slot: slotIndex });
+            // Written with help from Claude (Anthropic), per CS50's rules on citing AI.
+            // Before: if (snapshot.pattern[slotIndex] === "1" && time >= currentTime - LATE_TOLERANCE_SECONDS) {
+            // onSlot now fires for EVERY slot (so the beat dots can follow rests too).
+            // "audible" keeps the old condition: only slots marked "1" and not too late make a sound.
+            const audible = snapshot.pattern[slotIndex] === "1" && time >= currentTime - LATE_TOLERANCE_SECONDS;
+            let kind = "sub";
+            if (slotIndex === 0) {
+                kind = snapshot.accented ? "accent" : "beat";
             }
+            // Before: onSlot({ time, kind, maxDuration: snapshot.slotDuration, beat: beatNumber, slot: slotIndex });
+            onSlot({
+                time,
+                kind,
+                audible,
+                maxDuration: snapshot.slotDuration,
+                beat: beatNumber,
+                slot: slotIndex,
+                beatInGroup: snapshot.beatInGroup,
+            });
             slotIndex += 1;
             if (slotIndex === snapshot.slotCount) {
                 endBeat();
