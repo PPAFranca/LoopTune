@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Sixteenth note, sixteenth rest, sixteenth rest, sixteenth note beamed together">
+  <title>16th, 16th-rest, 16th-rest, 16th</title>
+
+  <defs>
+    
+    <g id="sixteenth-rest">
+      
+      <path d="M 10.5 -14 L 1 23" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" />
+      
+      <circle cx="2" cy="-12" r="3.4" fill="#111111" />
+      <path d="M 2 -9.5 C 5.5 -8.5, 8.5 -10.5, 10.5 -14" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" />
+      
+      <circle cx="-1" cy="2" r="3.4" fill="#111111" />
+      <path d="M -1 4.5 C 2.5 5.5, 5.5 3.5, 7.5 0" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  
+  <g fill="#111111" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    
+    <rect x="34" y="42" width="132" height="7" rx="1.5" stroke="none" />
+    <rect x="34" y="55" width="132" height="7" rx="1.5" stroke="none" />
+
+    
+    <line x1="35.5" y1="45" x2="35.5" y2="146" stroke-width="3" />
+    <ellipse cx="27.5" cy="147" rx="9.5" ry="6.8" transform="rotate(-18 27.5 147)" stroke="none" />
+
+    
+    <line x1="164.5" y1="45" x2="164.5" y2="146" stroke-width="3" />
+    <ellipse cx="156.5" cy="147" rx="9.5" ry="6.8" transform="rotate(-18 156.5 147)" stroke="none" />
+  </g>
+
+  
+  <use href="#sixteenth-rest" transform="translate(76, 108)" />
+  <use href="#sixteenth-rest" transform="translate(116, 108)" />
+</svg>

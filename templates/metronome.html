@@ -10,7 +10,7 @@
 
     <div class="tempo-readout display-1 fw-bold mb-3" aria-hidden="true" id="tempo-readout">100</div>
 
-    <div class="beats d-flex justify-content-center gap-2 mb-3" id="beats" aria-hidden="true"></div>
+    <div class="beats d-flex flex-wrap justify-content-center gap-2 mb-3" id="beats" aria-hidden="true"></div>
 
     <div class="mb-4">
             <div class="mb-3 d-flex justify-content-center align-items-start gap-3">
@@ -67,7 +67,7 @@
                     class="btn btn-outline-primary subdivision-label"
                     for="subdivision-{{ subdivision['value'] }}">
                     <img
-                        src="{{ url_for('static', filename='images/subdivisions/' ~ subdivision['value'] ~ '.png') }}"
+                        src="{{ url_for('static', filename='images/subdivisions/' ~ subdivision['value'] ~ '.svg') }}"
                         alt="{{ t(subdivision['alt']) }}"  
                     >
                 </label>

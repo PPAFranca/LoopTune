@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Four beamed sixteenth notes">
+  <g fill="#000000" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="42" cy="144" rx="10.5" ry="7.5" transform="rotate(-18 42 144)" />
+    <ellipse cx="81" cy="139" rx="10.5" ry="7.5" transform="rotate(-18 81 139)" />
+    <ellipse cx="120" cy="134" rx="10.5" ry="7.5" transform="rotate(-18 120 134)" />
+    <ellipse cx="159" cy="129" rx="10.5" ry="7.5" transform="rotate(-18 159 129)" />
+
+    
+    <line x1="51.5" y1="142" x2="51.5" y2="46" stroke-width="3.4" />
+    <line x1="90.5" y1="137" x2="90.5" y2="41" stroke-width="3.4" />
+    <line x1="129.5" y1="132" x2="129.5" y2="36" stroke-width="3.4" />
+    <line x1="168.5" y1="127" x2="168.5" y2="31" stroke-width="3.4" />
+
+    
+    <polygon points="49.8,44 170.2,29 170.2,39.5 49.8,54.5" stroke="none" />
+    <polygon points="49.8,60.5 170.2,45.5 170.2,56 49.8,71" stroke="none" />
+  </g>
+</svg>

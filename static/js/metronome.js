@@ -54,34 +54,67 @@ export function getSettings() {
     return { bpm, pattern, accentEvery };
 }
 
-function onSlot({ time, kind, audible, maxDuration, beatInGroup }) {
+
+function onSlot({ time, kind, audible, maxDuration, beatInGroup, slot }) {
     if (!bus) return;
-    // Every slot (rests included) goes to the queue; the drawing loop shows it when its time arrives.
-    beatQueue.push({ time, beatInGroup, maxDuration });
-    // Before: playClick(context, bus, time, kind, maxDuration);
+
+    beatQueue.push({ time, beatInGroup, slot, maxDuration });
+
     if (audible) {
         playClick(context, bus, time, kind, maxDuration);
     }
 }
 
-// One dot per beat of the accent group. accentEvery = 0 (no accent) means no dots.
 function renderBeats() {
     beatsContainer.replaceChildren();
-    for (let i = 0; i < accentEvery; i++) {
+    const columnCount = Math.max(accentEvery, 1);
+    for (let i = 0; i < columnCount; i++) {
+        const column = document.createElement("div");
+        column.className = "d-flex flex-column align-items-center gap-1";
+
         const dot = document.createElement("div");
         dot.className = "beat-dot";
-        beatsContainer.appendChild(dot);
+        dot.classList.toggle("rest", pattern[0] === "0");
+        column.appendChild(dot);
+
+        const subDots = document.createElement("div");
+        subDots.className = "sub-dots d-flex gap-1";
+        for (let slot = 1; slot < pattern.length; slot++) {
+            const subDot = document.createElement("div");
+            subDot.className = "sub-dot";
+            subDot.classList.toggle("rest", pattern[slot] === "0");
+            subDots.appendChild(subDot);
+        }
+        column.appendChild(subDots);
+
+        beatsContainer.appendChild(column);
     }
 }
 
 function showBeat(event, stale) {
-    const dots = beatsContainer.children;
-    for (let i = 0; i < dots.length; i++) {
-        dots[i].classList.toggle("active", i === event.beatInGroup);
+    const columns = beatsContainer.children;
+    for (let i = 0; i < columns.length; i++) {
+        columns[i].querySelector(".beat-dot").classList.toggle("active", i === event.beatInGroup);
     }
-    const dot = dots[event.beatInGroup];
-    // The index can be out of range for a moment after the accent group changes mid-play.
+    // Only one small dot is lit at a time.
+    for (const subDot of beatsContainer.querySelectorAll(".sub-dot.active")) {
+        subDot.classList.remove("active");
+    }
+    // Slot 0 lights the beat dot; any other slot lights its small dot (slot 1 is the first one).
+    // The column or the small dot can be missing for a moment after the accent group or the pattern changes mid-play.
+    const column = columns[event.beatInGroup];
+    let dot = null;
+    if (column) {
+        dot = (event.slot === 0)
+            ? column.querySelector(".beat-dot")
+            : column.querySelector(".sub-dots").children[event.slot - 1];
+    }
+    if (dot && event.slot > 0) {
+        dot.classList.add("active");
+    }
     if (!dot || stale || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // A rest makes no sound, so its small dot does not pulse (it still lights up as a position marker).
+    if (dot.classList.contains("rest")) return;
     const duration = Math.min(PULSE_MS, event.maxDuration * 1000 * PULSE_SLOT_FRACTION);
     dot.animate([{ transform: "scale(1.35)" }, { transform: "scale(1)" }], { duration });
 }
@@ -110,7 +143,7 @@ function stopDrawing() {
         frameId = null;
     }
     beatQueue = [];
-    for (const dot of beatsContainer.children) {
+    for (const dot of beatsContainer.querySelectorAll(".active")) {
         dot.classList.remove("active");
     }
 }
@@ -204,6 +237,8 @@ function setPattern(newPattern) {
     for (const radio of subdivisionRadios) {
         radio.checked = radio.dataset.pattern === pattern;
     }
+   
+    renderBeats();
 }
 
 for (const radio of subdivisionRadios) {

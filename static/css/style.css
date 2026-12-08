@@ -38,9 +38,8 @@
     max-width: 24rem;
 }
 
-/* Keeps its height when there are no dots (no accent), so the page does not jump. */
 .beats {
-    min-height: 1.5rem;
+    min-height: 2.5rem;
 }
 
 .beat-dot {
@@ -52,6 +51,37 @@
 
 .beat-dot.active {
     background-color: var(--bs-primary);
+}
+
+.beat-dot.rest {
+    border: 2px solid var(--bs-border-color);
+    background-color: transparent;
+}
+
+.beat-dot.rest.active {
+    border-color: var(--bs-primary);
+}
+
+.sub-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background-color: var(--bs-secondary-bg);
+}
+
+.sub-dot.active {
+    border-color: var(--bs-primary);
+    background-color: var(--bs-primary);
+}
+
+.sub-dot.rest {
+    border-color: var(--bs-border-color);
+    background-color: transparent;
+}
+
+.sub-dot.rest.active {
+    border-color: var(--bs-primary);
 }
 
 .subdivision-grid {

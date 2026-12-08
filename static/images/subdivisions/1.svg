@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Quarter note">
+  
+  <ellipse cx="86" cy="146" rx="26" ry="18.5" transform="rotate(-22 86 146)" fill="#000000" />
+  
+  <rect x="107" y="34" width="6.5" height="112" rx="1" fill="#000000" />
+</svg>

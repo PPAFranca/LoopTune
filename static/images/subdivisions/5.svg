@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Joined eighth note, eighth rest, eighth note">
+  
+  <g id="joined-eighths" fill="#111111" stroke="#111111">
+    
+    <ellipse cx="42" cy="144" rx="13" ry="9.5" transform="rotate(-20 42 144)" stroke="none" />
+    <line x1="54" y1="142" x2="54" y2="54" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <ellipse cx="148" cy="144" rx="13" ry="9.5" transform="rotate(-20 148 144)" stroke="none" />
+    <line x1="160" y1="142" x2="160" y2="54" stroke-width="4.5" stroke-linecap="round" />
+
+    
+    <rect x="51.75" y="52" width="110.5" height="11" rx="1.5" stroke="none" />
+  </g>
+
+  
+  <g id="eighth-rest" transform="translate(95, 84)" fill="#111111">
+    
+    <circle cx="5.5" cy="6.5" r="5" />
+    
+    <path d="M 8.5 9.5 C 12.5 9.5, 16.5 7, 19 3.5 L 10.5 38 C 10 39.8, 7.2 39.2, 7.7 37.3 L 14.5 11.5 C 11.5 13.5, 8 13.5, 5.5 11.5 Z" />
+  </g>
+</svg>

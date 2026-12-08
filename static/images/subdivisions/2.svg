@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Beamed eighth notes">
+  
+  <ellipse cx="64" cy="144" rx="18" ry="12.5" transform="rotate(-20 64 144)" fill="#000000" />
+  
+  <ellipse cx="144" cy="132" rx="18" ry="12.5" transform="rotate(-20 144 132)" fill="#000000" />
+
+  
+  <rect x="77.5" y="48" width="4.5" height="94" fill="#000000" />
+  
+  <rect x="157.5" y="36" width="4.5" height="94" fill="#000000" />
+
+  
+  <polygon points="77.5,48 162,36 162,50 77.5,62" fill="#000000" />
+</svg>

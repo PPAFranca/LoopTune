@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" aria-label="Eighth rest and eighth note">
+  
+  <g fill="#000000">
+    
+    <path d="M 62 66 C 53 66, 47 71, 47 77 C 47 83, 53 87, 60 87 C 66 87, 71 84, 74 80 L 58 138 L 66 138 L 83 68 C 78 72, 71 74, 65 73 C 66 70, 65 66, 62 66 Z" />
+  </g>
+
+  
+  <g fill="#000000">
+    
+    <ellipse cx="122" cy="134" rx="15" ry="10.5" transform="rotate(-20 122 134)" />
+    
+    <rect x="133.5" y="54" width="4.5" height="80" rx="1" />
+    
+    <path d="M 138 54 C 149 62, 162 72, 162 90 C 162 101, 157 109, 152 115 C 155 107, 157 99, 155 91 C 152 79, 145 73, 138 69 Z" />
+  </g>
+</svg>
