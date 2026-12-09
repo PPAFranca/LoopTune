@@ -11,6 +11,9 @@ const BUS_CLEANUP_MS = 300; // How long Stop waits before it disconnects the old
 const PULSE_MS = 120; // Longest a dot pulse lasts (milliseconds). Shortened at fast tempos, see showBeat().
 const PULSE_SLOT_FRACTION = 0.8; // A pulse lasts at most this fraction of a slot, so two pulses never blur together.
 const STALE_SECONDS = 0.1; // A beat event older than this when drawn (frame hiccup, hidden tab) skips its pulse.
+const TAP_MAX_TAPS = 8;
+const TAP_RESET_MS = 60000 / MIN_BPM;
+
 
 const tempoInput = document.getElementById("tempo-input");
 const tempoRange = document.getElementById("tempo-range");
@@ -19,6 +22,7 @@ const playBtn = document.getElementById("play-btn");
 const beatSelect = document.getElementById("beat");
 const subdivisionRadios = Array.from(document.querySelectorAll('input[name="subdivision"]'));
 const beatsContainer = document.getElementById("beats");
+const tapBtn = document.getElementById("tap-btn");
 
 let bpm = 100;
 let pattern = "1";
@@ -29,6 +33,7 @@ let context;
 let bus = null;
 let beatQueue = [];
 let frameId = null;
+let tapTimes = [];
 
 function setBpm(newBpm) {
     // NaN (an empty or unreadable box) and Infinity keep the last valid tempo.
@@ -246,3 +251,24 @@ for (const radio of subdivisionRadios) {
         setPattern(radio.dataset.pattern);
     });
 }
+
+function tapTempo() {
+    const now = performance.now();
+    if (tapTimes.length > 0 && now - tapTimes[tapTimes.length - 1] > TAP_RESET_MS) {
+        tapTimes = [];
+    }
+
+    tapTimes.push(now);
+
+    if (tapTimes.length > TAP_MAX_TAPS) {
+        tapTimes.shift();
+    }
+    if (tapTimes.length < 2) {
+        return;
+    }
+    let avgInterval = (tapTimes[tapTimes.length - 1] - tapTimes[0]) / (tapTimes.length - 1);
+
+    setBpm(60000 / avgInterval);
+}
+
+tapBtn.addEventListener("click", tapTempo);
